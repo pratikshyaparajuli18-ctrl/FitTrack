@@ -16,7 +16,7 @@
 
 	if(!empty($result)) {
 		$_SESSION['userkey'] = $result['uid'];
-		header("Location: ProfileGoals.php");
+		header("Location: ../goals/goals.php");
 		exit();
 	} 
 	else {
