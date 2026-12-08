@@ -95,3 +95,59 @@ nav a:focus-visible {
   outline: 3px solid #2e7d6b;
   outline-offset: 4px;
 }
+
+
+/* Milestone 4 usability and accessibility improvements */
+
+body > p {
+  text-align: center;
+}
+
+body > p a {
+  color: #2e7d6b;
+  font-weight: bold;
+  margin: 0 8px;
+}
+
+#goal_help {
+  background-color: #eef7f4;
+  color: #245e51;
+  padding: 12px;
+  border-left: 4px solid #2e7d6b;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2e7d6b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  #goal_type,
+  #target_value,
+  #current_value {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
+
