@@ -2,7 +2,7 @@
 //connect to the db
 
 $local = [];
-if (PHP_SAPI === 'cli-server' && is_readable(__DIR__ . '/.env')) {
+if (in_array(PHP_SAPI, ['cli', 'cli-server'], true) && is_readable(__DIR__ . '/.env')) {
     $local = @parse_ini_file(__DIR__ . '/.env', false, INI_SCANNER_RAW);
     if ($local === false) {
         error_log('FitTrack could not parse backend/.env.');
@@ -23,7 +23,8 @@ if ($host === '' || $db === '' || $user === ''
     || !filter_var($port, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]])) {
     error_log('FitTrack needs HOST, PORT, DATABASE, and USERNAME for PostgreSQL. For local PHP, use backend/.env or set the environment variables.');
     http_response_code(503);
-    exit('PostgreSQL connection settings are missing or invalid.');
+    echo 'PostgreSQL connection settings are missing or invalid.';
+    exit(1);
 }
 
 $connString = "pgsql:host=$host;port=$port;dbname=$db;";
@@ -41,7 +42,8 @@ try {
 } catch (PDOException $e) {
     error_log("Database connection failed: " . $e->getMessage());
     http_response_code(503);
-    die("Database connection error.");
+    echo 'Database connection error.';
+    exit(1);
 }
 
 /*

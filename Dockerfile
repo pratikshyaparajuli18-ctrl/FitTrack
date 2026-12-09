@@ -27,3 +27,5 @@ RUN chown -R www-data:www-data /var/www/html
 
 # Document that the container listens on port 80
 EXPOSE 80
+
+CMD ["sh", "-c", "php backend/create_workout_tables.php && exec apache2-foreground"]
