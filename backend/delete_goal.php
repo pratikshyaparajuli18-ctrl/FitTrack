@@ -1,12 +1,12 @@
 <?php
 session_start();
-require_once __DIR__ . "/../phpAdd/FTDBconn.php";
+require_once __DIR__ . '/db.php';
 
 $user_id = $_SESSION["userkey"] ?? null;
 
 if (!$user_id) {
     http_response_code(403);
-    exit("Please log in to update your goal.");
+    exit("Please log in to delete a goal.");
 }
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -29,26 +29,18 @@ $goal_id = filter_var(
     FILTER_VALIDATE_INT
 );
 
-$current = filter_var(
-    $_POST["current_value"] ?? null,
-    FILTER_VALIDATE_FLOAT
-);
-
-if ($goal_id === false || $goal_id === null ||
-    $goal_id <= 0 ||
-    $current === false || $current === null ||
-    $current < 0) {
-    exit("Invalid goal information.");
+if ($goal_id === false || $goal_id === null || $goal_id <= 0) {
+    http_response_code(400);
+    exit("Invalid goal ID.");
 }
 
 $stmt = $pdo->prepare(
-    "UPDATE fitness_goals
-     SET current_value = ?
+    "DELETE FROM fitness_goals
      WHERE goal_id = ? AND user_id = ?"
 );
 
-$stmt->execute([$current, $goal_id, $user_id]);
+$stmt->execute([$goal_id, $user_id]);
 
-header("Location: view_goals.php");
+header("Location: /view_goals.php");
 exit;
 ?>

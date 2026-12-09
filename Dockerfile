@@ -16,7 +16,11 @@ WORKDIR /var/www/html
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-COPY . .
+COPY frontend/ frontend/
+COPY backend/ backend/
+
+RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/frontend|' \
+    /etc/apache2/sites-available/000-default.conf
 
 # Adjust file permissions so Apache can read/write properly
 RUN chown -R www-data:www-data /var/www/html

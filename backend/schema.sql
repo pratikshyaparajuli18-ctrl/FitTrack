@@ -1,0 +1,35 @@
+CREATE TABLE users (
+  UID INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 1000 INCREMENT BY 1) PRIMARY KEY,
+  username VARCHAR(20) UNIQUE NOT NULL,
+  pass VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE fitness_goals (
+    goal_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INT NOT NULL,
+    goal_type VARCHAR(50) NOT NULL,
+    target_value DECIMAL(10,2) NOT NULL,
+    current_value DECIMAL(10,2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS workout_routines (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+    request_id CHAR(32) NOT NULL,
+    name VARCHAR(80) NOT NULL,
+    exercises JSONB NOT NULL,
+    UNIQUE (user_id, request_id)
+);
+
+CREATE TABLE IF NOT EXISTS workout_history (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(uid) ON DELETE CASCADE,
+    request_id CHAR(32) NOT NULL,
+    name VARCHAR(80) NOT NULL,
+    exercises JSONB NOT NULL,
+    completed_on DATE NOT NULL,
+    notes VARCHAR(500) NOT NULL,
+    UNIQUE (user_id, request_id)
+);

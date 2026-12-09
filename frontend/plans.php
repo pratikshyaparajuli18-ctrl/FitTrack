@@ -19,17 +19,21 @@
     <div class="page">
       <header class="banner">
         <nav class="menu">
-          <a href="index.php">Home</a>
-          <a href="plans.php">Plans</a>
+          <a class="brand" href="/">FitTrack</a>
+          <a href="/plans.php">Plans</a>
+          <?php if (!empty($_SESSION['userkey'])): ?>
+          <a href="/#workout-history">History</a>
+          <a href="/view_goals.php">My Goals</a>
+          <a href="/goals.php">Add Goal</a>
+          <?php endif; ?>
           <a href="#contact">Contact</a>
-
           <div class="account-links">
-            <?php if ($_SESSION['logged']): ?>
-            <a class="login" href="SignOut.php">Log Out</a>
+            <?php if (!empty($_SESSION['userkey'])): ?>
+            <a href="/actions.php?action=sign-out">Log Out</a>
             <?php else: ?>
-            <a class="login" href="SignIn.php">Log In</a>
+            <a href="/sign_in.php">Log In</a>
+            <a href="/sign_up.php">Sign Up</a>
             <?php endif; ?>
-            <a class="login" href="SignUp.php">Sign Up</a>
           </div>
         </nav>
       </header>
@@ -48,7 +52,7 @@
               <li>follow preset workout routines</li>
               <li>View exercise images</li>
             </ul>
-            <a class="plan-button" href="SignUp.php?plan=free">
+            <a class="plan-button" href="/sign_up.php?plan=free">
               Get started free
             </a>
           </article>
@@ -62,7 +66,7 @@
               <li>Create custom workout routines</li>
               <li>Track your workout progress</li>
             </ul>
-            <a class="plan-button" href="SignUp.php?plan=premium">
+            <a class="plan-button" href="/sign_up.php?plan=premium">
               Choose Premium
             </a>
           </article>

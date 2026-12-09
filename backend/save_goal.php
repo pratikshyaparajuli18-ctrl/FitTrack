@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . "/../phpAdd/FTDBconn.php";
+require_once __DIR__ . '/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -47,6 +47,6 @@ $stmt = $pdo->prepare(
 
 $stmt->execute([$user_id, $goal_type, $target, $current]);
 
-header("Location: view_goals.php");
+header("Location: /view_goals.php");
 exit;
 ?>

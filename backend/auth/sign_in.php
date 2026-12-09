@@ -4,7 +4,7 @@ session_start();
 if(isset($_POST['submit'])) 
 {
 	
-	require_once('FTDBconn.php');
+	require_once __DIR__ . '/../db.php';
 	
 	$username = trim($_POST['username']);
 	$password = trim($_POST['password']);
@@ -19,11 +19,11 @@ if(isset($_POST['submit']))
 
 	if ($user) {
 		$_SESSION['userkey'] = $user['uid'];
-		header("Location: index.php");
+		header("Location: /");
 		exit;
 	} else {
 		$_SESSION['retry'] = "retry";
-		header("Location: SignIn.php");
+		header("Location: /sign_in.php");
 		exit;
 	}
 }

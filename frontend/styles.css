@@ -1,0 +1,466 @@
+:root {
+  --bg-color: #f5f7fa;
+  --text: #333;
+  --accent: #2e7d6b;
+  --accent-hover: #245e51;
+  --muted: #52685d;
+  --surface: #fff;
+  --soft: #edf6f0;
+  --border: #c6d8cd;
+  --pane: rgba(245, 247, 250, 0.94);
+  --radius: 12px;
+  --space: clamp(0.75rem, 2vw, 1.25rem);
+  color: var(--text);
+  background: var(--bg-color);
+  font: 1rem/1.5 Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: var(--space);
+}
+
+#background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+h1,
+h2,
+legend {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  line-height: 1.2;
+}
+
+h1 + p,
+.muted {
+  color: var(--muted);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button,
+.plan-button {
+  min-block-size: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+button:enabled:hover,
+.plan-button:hover {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.secondary,
+.workout,
+.exercise {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.workout,
+.exercise {
+  padding-inline: 0.65rem;
+  overflow-wrap: normal;
+}
+
+.workout {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(.secondary, .workout, .exercise):enabled:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+:is(.workout, .exercise).is-selected {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent-hover);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 700;
+}
+
+.page,
+.contact-footer {
+  max-width: 90rem;
+  margin-inline: auto;
+  background: var(--pane);
+}
+
+.banner {
+  padding: 0.25rem var(--space);
+  background: var(--accent);
+}
+
+.menu,
+.account-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.9rem;
+}
+
+.account-links {
+  margin-inline-start: auto;
+}
+
+.banner a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--surface);
+  text-underline-offset: 0.2em;
+  text-decoration: none;
+}
+
+.banner a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.banner a:focus-visible {
+  outline-color: var(--surface);
+}
+
+.brand {
+  margin-inline-end: 0.4rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.layout,
+.right-pane,
+.workout-sidebar,
+.workout-controls,
+.workout-preview,
+.history {
+  display: grid;
+  gap: var(--space);
+  align-content: start;
+  min-width: 0;
+}
+
+.right-pane,
+.history,
+.plan-card,
+form {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.workout-list,
+.exercise-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.5rem;
+}
+
+.exercise-list {
+  max-block-size: 15rem;
+  overflow: auto;
+  padding: 4px;
+  margin: -4px;
+}
+
+.info p,
+.exercise-details,
+.history-notes {
+  white-space: pre-line;
+}
+
+.info p {
+  margin-top: 0.35rem;
+}
+
+.workout-preview {
+  gap: 0.65rem;
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.media-placeholder {
+  padding: var(--space);
+  color: var(--muted);
+  text-align: center;
+}
+
+.history ol,
+#chosen-exercises {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history ol:empty,
+#chosen-exercises:empty {
+  display: none;
+}
+
+.history-entry + .history-entry {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.history-heading,
+#chosen-exercises li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.history-heading time {
+  color: var(--muted);
+}
+
+dialog {
+  width: min(calc(100% - 2 * var(--space)), 34rem);
+  max-block-size: calc(100% - 2 * var(--space));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(19 31 27 / 55%);
+}
+
+.dialog-fields {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.exercise-picker,
+.dialog-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.exercise-picker {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.exercise-picker select {
+  min-width: 0;
+}
+
+.dialog-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+}
+
+.exercise-picker button,
+.dialog-actions button {
+  padding-inline: 0.65rem;
+  white-space: nowrap;
+}
+
+.form-error {
+  color: #893627;
+}
+
+.layout,
+.right-pane,
+.history,
+.plans-main,
+.contact-footer,
+.plan-card,
+form,
+fieldset {
+  padding: var(--space);
+}
+
+.plans-main > h1,
+.plans-main > p,
+.contact-footer {
+  text-align: center;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space);
+  max-width: 56rem;
+  margin: var(--space) auto 0;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.plan-card.premium {
+  border-color: var(--accent);
+}
+
+.plan-card ul {
+  flex: 1;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.plan-price {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.plan-price span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.plan-button {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-footer {
+  margin-top: var(--space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.contact-footer p {
+  margin-block: 0.5rem;
+  color: var(--muted);
+}
+
+form {
+  max-width: 44rem;
+  margin: var(--space) auto;
+}
+
+dialog form {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+}
+
+fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+legend {
+  font-weight: 700;
+}
+
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"]),
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (min-width: 50rem) {
+  .layout {
+    grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+  }
+
+  .workout-list {
+    grid-template-columns: 1fr;
+  }
+
+  .history {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 68rem) {
+  .right-pane {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}

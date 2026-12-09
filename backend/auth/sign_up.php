@@ -1,7 +1,7 @@
 <?php
 	session_start();
 	
-	require_once('FTDBconn.php');
+	require_once __DIR__ . '/../db.php';
 	
 	$username = trim($_POST['username']);
 	$password = trim($_POST['password']);
@@ -16,12 +16,12 @@
 
 	if(!empty($result)) {
 		$_SESSION['userkey'] = $result['uid'];
-		header("Location: ../goals/goals.php");
+		header("Location: /goals.php");
 		exit();
 	} 
 	else {
 		$_SESSION['retry2'] = 'retry';
-		header("Location: SignUp.php");
+		header("Location: /sign_up.php");
 		exit();
 	}
 ?>
