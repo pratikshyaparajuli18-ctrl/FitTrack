@@ -41,6 +41,10 @@
 		<form action="/actions.php?action=sign-up" method="post">
 			<fieldset>
 				<h1>Sign Up</h1>
+				<?php if (isset($_SESSION['retry2'])): ?>
+					<p>That username is already taken. Choose another username or log in.</p>
+					<?php unset($_SESSION['retry2']); ?>
+				<?php endif; ?>
 				<br></br>
 				<label for="username">Username:</label>
 				<input type="text" id="username" name="username"  minlength="8" required />

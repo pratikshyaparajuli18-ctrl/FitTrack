@@ -6,15 +6,14 @@
 	$username = trim($_POST['username']);
 	$password = trim($_POST['password']);
 
-	$query = $pdo->prepare('INSERT INTO users (username, pass) VALUES (:user, :pass) ');
+	$query = $pdo->prepare('INSERT INTO users (username, pass) VALUES (:user, :pass)
+		ON CONFLICT (username) DO NOTHING
+		RETURNING uid');
 	$query->execute([':user' => $username, ':pass' => $password]);
-
-	$stmt = $pdo->prepare('SELECT UID FROM users WHERE username = :user AND pass = :pass');
-
-	$stmt->execute([':user' => $username, ':pass' => $password]);
-	$result = $stmt->fetch(PDO::FETCH_ASSOC);
+	$result = $query->fetch(PDO::FETCH_ASSOC);
 
 	if(!empty($result)) {
+		unset($_SESSION['retry2']);
 		$_SESSION['userkey'] = $result['uid'];
 		header("Location: /goals.php");
 		exit();
